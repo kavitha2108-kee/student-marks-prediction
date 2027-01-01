@@ -2,31 +2,98 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Marks Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Student Marks Predictor</h1>
-    <p class="subtitle">Enter your study hours to predict your marks.</p>
+  <header class="nav">
+    <a class="brand" href="#top">MarksPredict</a>
+    <nav>
+      <a href="#predictor">Predict</a>
+      <a href="#performance">Model</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 
-    <form id="predict-form" novalidate>
-      <label for="hours">Study hours (0 to 10)</label>
-      <input type="number" id="hours" min="0" max="10" step="0.1"
-             placeholder="Example: 5">
-      <button type="submit" id="predict-button">Predict Marks</button>
-    </form>
+  <main id="top">
+    <section class="hero">
+      <h1>Student marks prediction using Linear Regression</h1>
+      <p>Enter your study hours and see where you land on the model's line.</p>
+    </section>
 
-    <p id="error" class="error" role="alert"></p>
+    <section id="predictor" class="workspace">
+      <div class="panel">
+        <h2>Predict marks</h2>
+        <form id="predict-form" novalidate>
+          <label for="hours">Study hours (0 to 10)</label>
+          <input type="number" id="hours" min="0" max="10" step="0.1"
+                 inputmode="decimal" placeholder="Example: 5">
+          <button type="submit" id="predict-button">Predict Marks</button>
+        </form>
+        <p id="error" class="error" role="alert"></p>
+        <div id="result" class="result" aria-live="polite" hidden>
+          <span>Predicted marks</span>
+          <strong id="marks"></strong>
+          <div class="bar"><div id="bar-fill"></div></div>
+        </div>
+      </div>
 
-    <div id="result" class="result" hidden>
-      <span>Predicted marks</span>
-      <strong id="marks"></strong>
-    </div>
+      <div class="panel">
+        <h2>Training data and regression line</h2>
+        <div id="chart">Loading graph...</div>
+        <p class="legend">
+          <span class="key train"></span>Training data
+          <span class="key test"></span>Test data
+          <span class="key line"></span>Regression line
+          <span class="key you"></span>Your prediction
+        </p>
+      </div>
+    </section>
 
-    <p class="note">Linear Regression model trained on sample data.</p>
+    <section id="performance">
+      <h2>Model evaluation</h2>
+      <div class="metrics">
+        <article><h3>MAE</h3><strong id="mae">...</strong>
+          <p>Average error in marks. Lower is better.</p></article>
+        <article><h3>MSE</h3><strong id="mse">...</strong>
+          <p>Average squared error. Lower is better.</p></article>
+        <article><h3>R²</h3><strong id="r2">...</strong>
+          <p>How well hours explain marks. Closer to 1 is better.</p></article>
+      </div>
+      <p class="note">Measured on 4 test rows of made-up sample data, so real-world accuracy would differ.</p>
+    </section>
+
+    <section id="how">
+      <h2>How Linear Regression works</h2>
+      <ol class="steps">
+        <li><b>Collect data.</b> Each row has study hours and marks.</li>
+        <li><b>Split it.</b> 80% is for training and 20% for testing.</li>
+        <li><b>Fit a line.</b> The model picks the line with the smallest total squared error.</li>
+        <li><b>Predict.</b> New hours go into the line's equation.</li>
+      </ol>
+      <p class="equation" id="equation">Marks = m × Hours + c</p>
+    </section>
+
+    <section id="about">
+      <h2>About the project</h2>
+      <p>A beginner machine learning project that connects a trained Scikit-learn model to a web page through a Flask API.</p>
+      <h2>Technologies used</h2>
+      <ul class="tech">
+        <li>Python</li><li>Flask</li><li>Scikit-learn</li><li>Pandas</li>
+        <li>NumPy</li><li>Joblib</li><li>Matplotlib</li><li>HTML</li>
+        <li>CSS</li><li>JavaScript</li><li>Google Colab</li><li>GitHub</li>
+      </ul>
+    </section>
   </main>
+
+  <footer>
+    <p>Student Marks Prediction, a CSE machine learning project.</p>
+    <a href="https://github.com/kavitha2108-kee/student-marks-prediction">View source on GitHub</a>
+  </footer>
 
   <script src="static/script.js"></script>
 </body>
